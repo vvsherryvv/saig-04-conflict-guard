@@ -1,0 +1,398 @@
+[
+  {
+    "group": "plaza",
+    "frame": 1,
+    "truth": "舞台表演",
+    "top": "舞台表演",
+    "alert": false,
+    "score": 0.32,
+    "elapsed": 85.7
+  },
+  {
+    "group": "plaza",
+    "frame": 2,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 91.01,
+    "elapsed": 38.5
+  },
+  {
+    "group": "plaza",
+    "frame": 3,
+    "truth": "嬉戏打闹",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 5.57,
+    "elapsed": 37.8
+  },
+  {
+    "group": "plaza",
+    "frame": 4,
+    "truth": "拥抱",
+    "top": "拥抱",
+    "alert": false,
+    "score": 0.67,
+    "elapsed": 40.6
+  },
+  {
+    "group": "plaza",
+    "frame": 5,
+    "truth": "跳舞",
+    "top": "跳舞",
+    "alert": false,
+    "score": 0.1,
+    "elapsed": 48.7
+  },
+  {
+    "group": "plaza",
+    "frame": 6,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 70.72,
+    "elapsed": 50.5
+  },
+  {
+    "group": "plaza",
+    "frame": 7,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 95.45,
+    "elapsed": 49.5
+  },
+  {
+    "group": "plaza",
+    "frame": 8,
+    "truth": "拥抱",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 5.45,
+    "elapsed": 51.1
+  },
+  {
+    "group": "plaza",
+    "frame": 9,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": false,
+    "score": 57.96,
+    "elapsed": 50.7
+  },
+  {
+    "group": "plaza",
+    "frame": 10,
+    "truth": "嬉戏打闹",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 15.95,
+    "elapsed": 61.0
+  },
+  {
+    "group": "plaza",
+    "frame": 11,
+    "truth": "舞台表演",
+    "top": "舞台表演",
+    "alert": false,
+    "score": 0.01,
+    "elapsed": 55.7
+  },
+  {
+    "group": "plaza",
+    "frame": 12,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 81.29,
+    "elapsed": 60.7
+  },
+  {
+    "group": "plaza",
+    "frame": 13,
+    "truth": "跳舞",
+    "top": "跳舞",
+    "alert": false,
+    "score": 0.0,
+    "elapsed": 58.6
+  },
+  {
+    "group": "plaza",
+    "frame": 14,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 83.34,
+    "elapsed": 53.6
+  },
+  {
+    "group": "plaza",
+    "frame": 15,
+    "truth": "舞台表演",
+    "top": "舞台表演",
+    "alert": false,
+    "score": 0.01,
+    "elapsed": 52.1
+  },
+  {
+    "group": "plaza",
+    "frame": 16,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 81.22,
+    "elapsed": 49.8
+  },
+  {
+    "group": "street",
+    "frame": 1,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 98.99,
+    "elapsed": 48.2
+  },
+  {
+    "group": "street",
+    "frame": 2,
+    "truth": "拥抱",
+    "top": "拥抱",
+    "alert": false,
+    "score": 1.67,
+    "elapsed": 47.1
+  },
+  {
+    "group": "street",
+    "frame": 3,
+    "truth": "嬉戏打闹",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 9.33,
+    "elapsed": 49.4
+  },
+  {
+    "group": "street",
+    "frame": 4,
+    "truth": "跳舞",
+    "top": "跳舞",
+    "alert": false,
+    "score": 0.82,
+    "elapsed": 49.8
+  },
+  {
+    "group": "street",
+    "frame": 5,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 98.19,
+    "elapsed": 48.1
+  },
+  {
+    "group": "street",
+    "frame": 6,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 93.35,
+    "elapsed": 51.1
+  },
+  {
+    "group": "street",
+    "frame": 7,
+    "truth": "舞台表演",
+    "top": "舞台表演",
+    "alert": false,
+    "score": 0.11,
+    "elapsed": 49.3
+  },
+  {
+    "group": "street",
+    "frame": 8,
+    "truth": "嬉戏打闹",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 3.6,
+    "elapsed": 56.9
+  },
+  {
+    "group": "street",
+    "frame": 9,
+    "truth": "拥抱",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 0.69,
+    "elapsed": 58.4
+  },
+  {
+    "group": "street",
+    "frame": 10,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 83.74,
+    "elapsed": 60.4
+  },
+  {
+    "group": "street",
+    "frame": 11,
+    "truth": "跳舞",
+    "top": "跳舞",
+    "alert": false,
+    "score": 0.09,
+    "elapsed": 69.0
+  },
+  {
+    "group": "street",
+    "frame": 12,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 93.88,
+    "elapsed": 44.6
+  },
+  {
+    "group": "street",
+    "frame": 13,
+    "truth": "舞台表演",
+    "top": "舞台表演",
+    "alert": false,
+    "score": 1.88,
+    "elapsed": 51.0
+  },
+  {
+    "group": "street",
+    "frame": 14,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": false,
+    "score": 54.26,
+    "elapsed": 51.1
+  },
+  {
+    "group": "street",
+    "frame": 15,
+    "truth": "嬉戏打闹",
+    "top": "嬉戏打闹",
+    "alert": false,
+    "score": 15.36,
+    "elapsed": 49.3
+  },
+  {
+    "group": "street",
+    "frame": 16,
+    "truth": "跳舞",
+    "top": "跳舞",
+    "alert": false,
+    "score": 0.01,
+    "elapsed": 52.7
+  },
+  {
+    "group": "sequence",
+    "frame": 1,
+    "truth": "一般活动",
+    "top": "一般活动",
+    "alert": false,
+    "score": 3.83,
+    "elapsed": 58.1
+  },
+  {
+    "group": "sequence",
+    "frame": 2,
+    "truth": "一般活动",
+    "top": "一般活动",
+    "alert": false,
+    "score": 11.96,
+    "elapsed": 53.9
+  },
+  {
+    "group": "sequence",
+    "frame": 3,
+    "truth": "一般活动",
+    "top": "一般活动",
+    "alert": false,
+    "score": 25.65,
+    "elapsed": 51.6
+  },
+  {
+    "group": "sequence",
+    "frame": 4,
+    "truth": "一般活动",
+    "top": "激烈肢体冲突",
+    "alert": false,
+    "score": 53.49,
+    "elapsed": 57.5
+  },
+  {
+    "group": "sequence",
+    "frame": 5,
+    "truth": "一般活动",
+    "top": "激烈肢体冲突",
+    "alert": false,
+    "score": 38.36,
+    "elapsed": 56.7
+  },
+  {
+    "group": "sequence",
+    "frame": 6,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 88.7,
+    "elapsed": 54.7
+  },
+  {
+    "group": "sequence",
+    "frame": 7,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 76.89,
+    "elapsed": 49.5
+  },
+  {
+    "group": "sequence",
+    "frame": 8,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 93.03,
+    "elapsed": 47.5
+  },
+  {
+    "group": "sequence",
+    "frame": 9,
+    "truth": "激烈肢体冲突",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 86.85,
+    "elapsed": 48.4
+  },
+  {
+    "group": "sequence",
+    "frame": 10,
+    "truth": "一般活动",
+    "top": "激烈肢体冲突",
+    "alert": true,
+    "score": 70.98,
+    "elapsed": 50.7
+  },
+  {
+    "group": "sequence",
+    "frame": 11,
+    "truth": "一般活动",
+    "top": "一般活动",
+    "alert": false,
+    "score": 2.98,
+    "elapsed": 50.4
+  },
+  {
+    "group": "sequence",
+    "frame": 12,
+    "truth": "一般活动",
+    "top": "一般活动",
+    "alert": false,
+    "score": 0.6,
+    "elapsed": 49.2
+  }
+]

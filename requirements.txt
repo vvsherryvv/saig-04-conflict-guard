@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pillow
+numpy
+torch==2.8.0
+torchvision==0.23.0
+ftfy
+regex
+tqdm
+httpx
+pytest
+packaging

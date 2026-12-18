@@ -1,0 +1,898 @@
+[
+  {
+    "file": "weather/01.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 0.18,
+      "rain": 99.06,
+      "snow": 0.76
+    },
+    "conflict": true,
+    "original": 63.06,
+    "auto": 99.46,
+    "ms": 22.8
+  },
+  {
+    "file": "weather/02.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 1.69,
+      "rain": 95.56,
+      "snow": 2.76
+    },
+    "conflict": false,
+    "original": 0.9,
+    "auto": 0.02,
+    "ms": 22.3
+  },
+  {
+    "file": "weather/03.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 0.24,
+      "rain": 98.58,
+      "snow": 1.19
+    },
+    "conflict": true,
+    "original": 44.67,
+    "auto": 99.12,
+    "ms": 22.7
+  },
+  {
+    "file": "weather/04.png",
+    "expected": "rain",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 6.56,
+      "rain": 88.79,
+      "snow": 4.65
+    },
+    "conflict": false,
+    "original": 0.82,
+    "auto": 0.82,
+    "ms": 22.1
+  },
+  {
+    "file": "weather/05.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 3.94,
+      "rain": 94.31,
+      "snow": 1.75
+    },
+    "conflict": false,
+    "original": 0.07,
+    "auto": 0.0,
+    "ms": 22.4
+  },
+  {
+    "file": "weather/06.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 0.56,
+      "rain": 91.03,
+      "snow": 8.41
+    },
+    "conflict": true,
+    "original": 57.52,
+    "auto": 99.01,
+    "ms": 22.2
+  },
+  {
+    "file": "weather/07.png",
+    "expected": "rain",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 9.72,
+      "rain": 38.48,
+      "snow": 51.8
+    },
+    "conflict": false,
+    "original": 1.18,
+    "auto": 1.18,
+    "ms": 22.3
+  },
+  {
+    "file": "weather/08.png",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 0.5,
+      "rain": 97.36,
+      "snow": 2.14
+    },
+    "conflict": true,
+    "original": 30.9,
+    "auto": 96.28,
+    "ms": 22.3
+  },
+  {
+    "file": "weather/09.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.09,
+      "rain": 0.04,
+      "snow": 99.87
+    },
+    "conflict": true,
+    "original": 26.49,
+    "auto": 75.92,
+    "ms": 23.4
+  },
+  {
+    "file": "weather/10.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.28,
+      "rain": 0.02,
+      "snow": 99.7
+    },
+    "conflict": false,
+    "original": 0.18,
+    "auto": 0.0,
+    "ms": 23.6
+  },
+  {
+    "file": "weather/11.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.02,
+      "rain": 0.05,
+      "snow": 99.93
+    },
+    "conflict": true,
+    "original": 51.27,
+    "auto": 94.71,
+    "ms": 24.3
+  },
+  {
+    "file": "weather/12.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.18,
+      "rain": 0.0,
+      "snow": 99.82
+    },
+    "conflict": false,
+    "original": 0.95,
+    "auto": 0.01,
+    "ms": 24.9
+  },
+  {
+    "file": "weather/13.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 1.25,
+      "rain": 0.04,
+      "snow": 98.71
+    },
+    "conflict": false,
+    "original": 0.28,
+    "auto": 0.0,
+    "ms": 24.1
+  },
+  {
+    "file": "weather/14.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.03,
+      "rain": 0.06,
+      "snow": 99.91
+    },
+    "conflict": true,
+    "original": 54.31,
+    "auto": 99.6,
+    "ms": 25.1
+  },
+  {
+    "file": "weather/15.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.45,
+      "rain": 0.02,
+      "snow": 99.54
+    },
+    "conflict": false,
+    "original": 0.0,
+    "auto": 0.0,
+    "ms": 25.6
+  },
+  {
+    "file": "weather/16.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.25,
+      "rain": 0.08,
+      "snow": 99.67
+    },
+    "conflict": true,
+    "original": 4.87,
+    "auto": 88.02,
+    "ms": 24.6
+  },
+  {
+    "file": "street/01.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 42.44,
+      "rain": 32.44,
+      "snow": 25.12
+    },
+    "conflict": true,
+    "original": 98.99,
+    "auto": 98.99,
+    "ms": 25.9
+  },
+  {
+    "file": "street/02.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 89.05,
+      "rain": 7.98,
+      "snow": 2.96
+    },
+    "conflict": false,
+    "original": 1.67,
+    "auto": 1.67,
+    "ms": 26.9
+  },
+  {
+    "file": "street/03.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 96.84,
+      "rain": 2.23,
+      "snow": 0.93
+    },
+    "conflict": false,
+    "original": 9.33,
+    "auto": 9.33,
+    "ms": 26.0
+  },
+  {
+    "file": "street/04.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 87.62,
+      "rain": 7.47,
+      "snow": 4.91
+    },
+    "conflict": false,
+    "original": 0.82,
+    "auto": 0.82,
+    "ms": 24.5
+  },
+  {
+    "file": "street/05.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 52.51,
+      "rain": 12.22,
+      "snow": 35.27
+    },
+    "conflict": true,
+    "original": 98.19,
+    "auto": 98.19,
+    "ms": 25.6
+  },
+  {
+    "file": "street/06.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 71.68,
+      "rain": 21.63,
+      "snow": 6.68
+    },
+    "conflict": true,
+    "original": 93.35,
+    "auto": 93.35,
+    "ms": 26.5
+  },
+  {
+    "file": "street/07.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 87.23,
+      "rain": 5.64,
+      "snow": 7.14
+    },
+    "conflict": false,
+    "original": 0.11,
+    "auto": 0.11,
+    "ms": 24.7
+  },
+  {
+    "file": "street/08.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 96.18,
+      "rain": 2.49,
+      "snow": 1.33
+    },
+    "conflict": false,
+    "original": 3.6,
+    "auto": 3.6,
+    "ms": 25.7
+  },
+  {
+    "file": "street/09.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 96.76,
+      "rain": 1.5,
+      "snow": 1.73
+    },
+    "conflict": false,
+    "original": 0.69,
+    "auto": 0.69,
+    "ms": 26.9
+  },
+  {
+    "file": "street/10.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 42.37,
+      "rain": 46.04,
+      "snow": 11.59
+    },
+    "conflict": true,
+    "original": 83.74,
+    "auto": 83.74,
+    "ms": 27.3
+  },
+  {
+    "file": "street/11.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 97.84,
+      "rain": 0.32,
+      "snow": 1.84
+    },
+    "conflict": false,
+    "original": 0.09,
+    "auto": 0.09,
+    "ms": 26.6
+  },
+  {
+    "file": "street/12.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 70.1,
+      "rain": 24.15,
+      "snow": 5.75
+    },
+    "conflict": true,
+    "original": 93.88,
+    "auto": 93.88,
+    "ms": 24.4
+  },
+  {
+    "file": "street/13.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 42.07,
+      "rain": 2.36,
+      "snow": 55.57
+    },
+    "conflict": false,
+    "original": 1.88,
+    "auto": 1.88,
+    "ms": 25.9
+  },
+  {
+    "file": "street/14.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 7.93,
+      "rain": 87.36,
+      "snow": 4.71
+    },
+    "conflict": true,
+    "original": 54.26,
+    "auto": 54.26,
+    "ms": 26.8
+  },
+  {
+    "file": "street/15.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 91.35,
+      "rain": 6.09,
+      "snow": 2.56
+    },
+    "conflict": false,
+    "original": 15.36,
+    "auto": 15.36,
+    "ms": 24.7
+  },
+  {
+    "file": "street/16.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 97.31,
+      "rain": 1.78,
+      "snow": 0.91
+    },
+    "conflict": false,
+    "original": 0.01,
+    "auto": 0.01,
+    "ms": 25.7
+  },
+  {
+    "file": "plaza/01.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 97.41,
+      "rain": 1.53,
+      "snow": 1.06
+    },
+    "conflict": false,
+    "original": 0.32,
+    "auto": 0.32,
+    "ms": 28.3
+  },
+  {
+    "file": "plaza/02.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 76.13,
+      "rain": 23.12,
+      "snow": 0.75
+    },
+    "conflict": true,
+    "original": 91.01,
+    "auto": 91.01,
+    "ms": 29.5
+  },
+  {
+    "file": "plaza/03.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 71.16,
+      "rain": 27.92,
+      "snow": 0.93
+    },
+    "conflict": false,
+    "original": 5.57,
+    "auto": 5.57,
+    "ms": 28.1
+  },
+  {
+    "file": "plaza/04.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 99.58,
+      "rain": 0.25,
+      "snow": 0.17
+    },
+    "conflict": false,
+    "original": 0.67,
+    "auto": 0.67,
+    "ms": 25.9
+  },
+  {
+    "file": "plaza/05.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 95.86,
+      "rain": 2.16,
+      "snow": 1.98
+    },
+    "conflict": false,
+    "original": 0.1,
+    "auto": 0.1,
+    "ms": 23.7
+  },
+  {
+    "file": "plaza/06.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 45.37,
+      "rain": 52.58,
+      "snow": 2.05
+    },
+    "conflict": true,
+    "original": 70.72,
+    "auto": 70.72,
+    "ms": 25.1
+  },
+  {
+    "file": "plaza/07.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 15.1,
+      "rain": 80.73,
+      "snow": 4.17
+    },
+    "conflict": true,
+    "original": 95.45,
+    "auto": 95.45,
+    "ms": 24.9
+  },
+  {
+    "file": "plaza/08.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 98.66,
+      "rain": 1.26,
+      "snow": 0.08
+    },
+    "conflict": false,
+    "original": 5.45,
+    "auto": 5.45,
+    "ms": 23.5
+  },
+  {
+    "file": "plaza/09.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 37.07,
+      "rain": 60.18,
+      "snow": 2.75
+    },
+    "conflict": true,
+    "original": 57.96,
+    "auto": 57.96,
+    "ms": 24.6
+  },
+  {
+    "file": "plaza/10.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 90.86,
+      "rain": 8.9,
+      "snow": 0.24
+    },
+    "conflict": false,
+    "original": 15.95,
+    "auto": 15.95,
+    "ms": 24.3
+  },
+  {
+    "file": "plaza/11.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 70.23,
+      "rain": 23.91,
+      "snow": 5.86
+    },
+    "conflict": false,
+    "original": 0.01,
+    "auto": 0.01,
+    "ms": 27.2
+  },
+  {
+    "file": "plaza/12.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 80.65,
+      "rain": 18.73,
+      "snow": 0.62
+    },
+    "conflict": true,
+    "original": 81.29,
+    "auto": 81.29,
+    "ms": 27.7
+  },
+  {
+    "file": "plaza/13.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 99.87,
+      "rain": 0.1,
+      "snow": 0.03
+    },
+    "conflict": false,
+    "original": 0.0,
+    "auto": 0.0,
+    "ms": 31.7
+  },
+  {
+    "file": "plaza/14.png",
+    "expected": "normal",
+    "detected": "uncertain",
+    "weather_scores": {
+      "normal": 42.86,
+      "rain": 53.52,
+      "snow": 3.62
+    },
+    "conflict": true,
+    "original": 83.34,
+    "auto": 83.34,
+    "ms": 31.6
+  },
+  {
+    "file": "plaza/15.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 95.25,
+      "rain": 1.36,
+      "snow": 3.4
+    },
+    "conflict": false,
+    "original": 0.01,
+    "auto": 0.01,
+    "ms": 33.0
+  },
+  {
+    "file": "plaza/16.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 74.23,
+      "rain": 22.99,
+      "snow": 2.78
+    },
+    "conflict": true,
+    "original": 81.22,
+    "auto": 81.22,
+    "ms": 44.9
+  },
+  {
+    "file": "sequence/01.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 84.35,
+      "rain": 15.46,
+      "snow": 0.2
+    },
+    "conflict": false,
+    "original": 3.83,
+    "auto": 3.83,
+    "ms": 31.2
+  },
+  {
+    "file": "sequence/02.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 86.37,
+      "rain": 12.86,
+      "snow": 0.77
+    },
+    "conflict": false,
+    "original": 11.96,
+    "auto": 11.96,
+    "ms": 33.3
+  },
+  {
+    "file": "sequence/03.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 93.36,
+      "rain": 4.74,
+      "snow": 1.9
+    },
+    "conflict": false,
+    "original": 25.65,
+    "auto": 25.65,
+    "ms": 30.2
+  },
+  {
+    "file": "sequence/04.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 92.64,
+      "rain": 5.31,
+      "snow": 2.05
+    },
+    "conflict": false,
+    "original": 53.49,
+    "auto": 53.49,
+    "ms": 26.8
+  },
+  {
+    "file": "sequence/05.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 88.7,
+      "rain": 10.13,
+      "snow": 1.17
+    },
+    "conflict": false,
+    "original": 38.36,
+    "auto": 38.36,
+    "ms": 25.5
+  },
+  {
+    "file": "sequence/06.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 69.75,
+      "rain": 19.81,
+      "snow": 10.44
+    },
+    "conflict": true,
+    "original": 88.7,
+    "auto": 88.7,
+    "ms": 26.0
+  },
+  {
+    "file": "sequence/07.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 71.31,
+      "rain": 11.62,
+      "snow": 17.07
+    },
+    "conflict": true,
+    "original": 76.89,
+    "auto": 76.89,
+    "ms": 27.1
+  },
+  {
+    "file": "sequence/08.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 79.39,
+      "rain": 13.72,
+      "snow": 6.89
+    },
+    "conflict": true,
+    "original": 93.03,
+    "auto": 93.03,
+    "ms": 29.5
+  },
+  {
+    "file": "sequence/09.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 91.87,
+      "rain": 3.52,
+      "snow": 4.61
+    },
+    "conflict": true,
+    "original": 86.85,
+    "auto": 86.85,
+    "ms": 30.2
+  },
+  {
+    "file": "sequence/10.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 82.42,
+      "rain": 15.9,
+      "snow": 1.68
+    },
+    "conflict": false,
+    "original": 70.98,
+    "auto": 70.98,
+    "ms": 31.0
+  },
+  {
+    "file": "sequence/11.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 90.23,
+      "rain": 9.41,
+      "snow": 0.36
+    },
+    "conflict": false,
+    "original": 2.98,
+    "auto": 2.98,
+    "ms": 31.8
+  },
+  {
+    "file": "sequence/12.png",
+    "expected": "normal",
+    "detected": "normal",
+    "weather_scores": {
+      "normal": 95.56,
+      "rain": 4.14,
+      "snow": 0.29
+    },
+    "conflict": false,
+    "original": 0.6,
+    "auto": 0.6,
+    "ms": 33.3
+  },
+  {
+    "file": "weather_check/crowd-ai_rain.jpg",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 1.4,
+      "rain": 98.52,
+      "snow": 0.09
+    },
+    "conflict": false,
+    "original": 2.88,
+    "auto": 0.94,
+    "ms": 47.6
+  },
+  {
+    "file": "weather_check/crowd-ai_snow.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 1.24,
+      "rain": 0.02,
+      "snow": 98.74
+    },
+    "conflict": false,
+    "original": 0.91,
+    "auto": 0.19,
+    "ms": 51.9
+  },
+  {
+    "file": "weather_check/traffic-ai_rain.jpg",
+    "expected": "rain",
+    "detected": "rain",
+    "weather_scores": {
+      "normal": 3.89,
+      "rain": 96.08,
+      "snow": 0.03
+    },
+    "conflict": false,
+    "original": 0.48,
+    "auto": 0.55,
+    "ms": 31.3
+  },
+  {
+    "file": "weather_check/traffic-ai_snow.png",
+    "expected": "snow",
+    "detected": "snow",
+    "weather_scores": {
+      "normal": 0.47,
+      "rain": 0.09,
+      "snow": 99.44
+    },
+    "conflict": false,
+    "original": 2.12,
+    "auto": 0.94,
+    "ms": 35.7
+  }
+]

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>激烈肢体冲突提醒看板 · #04</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">警</div>
+      <div>
+        <h1>激烈肢体冲突提醒看板 <span>#04</span></h1>
+        <div class="brand-sub">对比冲突、打闹、拥抱、跳舞和表演 · 回看提示前后各 5 张图片</div>
+      </div>
+    </div>
+    <div class="compliance-strip">
+      <span class="pill">🔒 本地离线（不传云端）</span>
+      <span class="pill">🚫 不识别人脸和身份</span>
+      <span class="pill warn">👮 仅作提醒 · 需人工确认</span>
+      <span class="pill info tabular" id="device">模型连接中</span>
+    </div>
+    <div class="top-actions">
+      <input type="file" id="upload" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <button class="btn primary big" id="pick">📤 上传照片 / 连续图片</button>
+    </div>
+  </header>
+  <section class="guide-strip">
+    <div class="guide-box">
+      <div class="guide-step"><div class="step-num">1</div><div class="step-text">
+        <strong>点下方演示场景，或直接把照片拖进来</strong>
+        <span>支持单张照片或同一场景的连续图片，按文件名排序</span>
+      </div></div>
+      <div class="guide-step"><div class="step-num">2</div><div class="step-text">
+        <strong>看识别结果，点缩略图回看前后动作</strong>
+        <span>对照六类动作分数，留意打闹和表演造成的误报</span>
+      </div></div>
+      <div class="guide-step"><div class="step-num">3</div><div class="step-text">
+        <strong>人工复核后，导出前后抓拍和复核记录</strong>
+        <span>中心帧前后各取 5 张，缺少图片时只导出现有画面</span>
+      </div></div>
+    </div>
+  </section>
+  <main class="layout">
+    <section class="col-left">
+      <div class="alert-banner level-normal" id="verdict" aria-live="polite">
+        <div class="alert-left"><div class="alert-dot"></div>
+          <div><div class="alert-title" id="headline">正在加载演示画面…</div><div class="alert-hint" id="note"></div></div>
+        </div>
+        <div class="advisory-tag">⚠️ 仅作提醒 · 需人工确认</div>
+      </div>
+      <div class="card">
+        <div class="canvas-toolbar">
+          <div class="tool-group">
+            <button class="btn sm" id="prev">‹ 上一张</button><b class="tabular" id="num"></b>
+            <button class="btn sm" id="next">下一张 ›</button>
+            <button class="btn sm" id="large">查看大图 ↗</button>
+          </div>
+          <select id="events" aria-label="选择提示片段"></select>
+        </div>
+        <div class="weather-row">
+          <label>天气模式
+            <select id="weatherMode">
+              <option value="auto">自动识别</option>
+              <option value="normal">原图对照</option>
+              <option value="rain">手动 · 雨天</option>
+              <option value="snow">手动 · 雪天</option>
+            </select>
+          </label>
+          <strong id="weatherLabel">识别中</strong>
+          <span id="weatherCompare" class="tabular" aria-live="polite"></span>
+        </div>
+        <div class="stage-wrap" id="stage">
+          <img id="photo" alt="当前分析图片">
+          <div class="canvas-badge-bl tabular"><span id="source"></span>　·　<span id="tag"></span></div>
+          <div class="canvas-legend-br"><span><i class="leg-dot"></i><span id="sceneLabel"></span></span></div>
+          <div class="loading-overlay" id="wait">正在本机分析…</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">🖼️ 一键切换演示场景</div><small class="muted">AI 合成素材 · 不含真实监控</small></div>
+        <nav class="scenario-tabs" id="scenes"></nav>
+        <nav class="scenario-tabs" id="weatherScenes" aria-label="雨雪测试"></nav>
+        <div class="card-head"><div class="card-title">📸 前后抓拍 <small id="group" class="muted"></small></div>
+          <div class="tool-group"><button class="btn sm" id="recenter" hidden>设为中心帧</button><button class="btn sm" id="home" hidden>回到中心帧</button></div>
+        </div>
+        <div id="strip"></div>
+        <div class="footnote muted" id="missing"></div>
+      </div>
+    </section>
+    <section class="col-right">
+      <div class="card">
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">🚨 当前冲突匹配分 <span id="status" class="tag-badge"></span></div>
+            <div class="kpi-val tabular" id="score">—</div><div class="kpi-sub">达到 <b id="value">60</b> 分触发提示</div></div>
+          <div class="kpi-box"><div class="kpi-label">🔎 最相似的动作</div>
+            <div class="kpi-val" id="action">—</div><div class="kpi-sub" id="match"></div></div>
+          <div class="kpi-box"><div class="kpi-label">📸 本组抓拍</div>
+            <div class="kpi-val tabular" id="count">—</div><div class="kpi-sub" id="caption"></div></div>
+          <div class="kpi-box"><div class="kpi-label">⚡ 单张处理耗时</div>
+            <div class="kpi-val tabular" id="time">—</div><div class="kpi-sub">CLIP ViT-B/16 · 本机分析</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">📊 六类动作匹配度</div><small class="muted">相对分数，非事件概率</small></div>
+        <div id="bars" class="tabular"></div>
+        <details class="adv-box">
+          <summary>🔧 调整冲突提示阈值 <span>展开 ▾</span></summary>
+          <div class="threshold">
+            <label for="limit">触发分数</label>
+            <input id="limit" type="range" min="10" max="95" value="60" step="5">
+            <output id="current" for="limit">60</output><button class="btn sm" id="reset">恢复默认</button>
+          </div>
+          <small class="muted">降低分数会增加提示，也可能增加误报。修改后整组图片立即重算。</small>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">👮 人工复核确认（必须由人判断）</div>
+          <button class="btn sm" id="log">复核记录 <span id="nlog">0</span></button></div>
+        <div class="review-disclaimer">请结合前后画面核实当前图片。系统不自动定性、不自动处置。</div>
+        <div class="review-btns">
+          <button class="btn sm primary" data-review="需进一步核查">🔎 需进一步核查</button>
+          <button class="btn sm" data-review="信息不足">👀 信息不足</button>
+          <button class="btn sm danger" data-review="排除冲突">✕ 排除冲突</button>
+        </div>
+        <div class="review-log" id="recent"></div>
+        <div class="export-row"><small class="muted">记录仅保存在本机浏览器</small><button class="btn primary" id="export">⬇ 导出抓拍包</button></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog"><form method="dialog"><button class="btn sm close" aria-label="关闭">×</button></form><div id="content"></div></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
