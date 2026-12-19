@@ -1,6 +1,44 @@
-# #04 激烈肢体冲突识别与人工复核平台（端侧离线工程版）
+# 04 · 打架斗殴与肢体冲突识别
 
-> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持 12 路全天候监控视频（含雨雪天气）实时抽帧送入分析与前后各 5 帧取证包导出。
+对冲突、嬉戏、拥抱等候选类别计算相对分数，并结合天气条件提供连续帧复核。
+
+[源码导读](#源码导读) · [系统架构](docs/ARCHITECTURE.md) · [接口与复测](docs/verification.md) · [样例数据](sample_data/) · [交付材料](deliverables/) · [模型清单](models/README.md)
+
+![打架斗殴与肢体冲突识别演示](deliverables/screenshots/01_sequence.png)
+
+## 源码导读
+
+| 环节 | 实现 |
+| --- | --- |
+| 类别和提示词 | [`backend/app/core/config.py`](backend/app/core/config.py) |
+| 相对评分 | [`backend/app/algorithms/scoring.py`](backend/app/algorithms/scoring.py) |
+| 模型推理 | [`backend/app/services/conflict.py`](backend/app/services/conflict.py) |
+| 静态图校验 | [`backend/app/infrastructure/images.py`](backend/app/infrastructure/images.py) |
+| 前端交互 | [`frontend/src/views/conflict.js`](frontend/src/views/conflict.js) |
+| 回归测试 | [`tests/test_guard.py`](tests/test_guard.py) |
+
+[后端入口](backend/app/main.py) 负责组装 FastAPI 服务。浏览器从 [前端入口](frontend/src/main.js) 加载交互逻辑，沿用 `/static` 资源地址，无需额外启动前端服务器。
+
+视觉相似的表演、运动和冲突需要结合上下文判断。
+
+## 本地运行
+
+建议使用 Python 3.12 和 Node.js 22。请在仓库根目录运行命令。模型权重未随 Git 源码分发，放在 `models/` 下。需 `ViT-B-16.pt`。联网准备机可用 `bash scripts/setup.sh` 安装依赖并下载模型。
+
+```bash
+make install
+make dev
+```
+
+打开 [本地页面](http://127.0.0.1:8040/)。环境已就绪时可直接 `bash start.sh`。端口可通过 `PORT` 修改。
+
+## 验证
+
+- `make lint` 检查 Python 与 JavaScript 语法。
+- `make test` 执行测试。[GitHub Actions](.github/workflows/ci.yml) 只运行无需模型的检查。
+- `make benchmark` 复测本题。先启动服务。评测按固定标签请求分析接口，雨雪样例另见 evaluation/weather_benchmark.py。
+
+详见 [接口、评测条件与部署](docs/verification.md) 和 [开源许可](LICENSE)。
 
 ## 工程研发路线：场景 → 选型 → 多视角/天气评测 → 实测指标
 
@@ -9,35 +47,11 @@
    - 采用开源 **OpenAI CLIP ViT-B/16（MIT 协议）** 本地离线推理，将「激烈肢体冲突」与「嬉戏打闹 / 拥抱 / 跳舞 / 舞台表演 / 一般活动」做 **6 类相对匹配分竞争**，显式压低非冲突干扰；
    - 相比 3D 视频动作模型（SlowFast/VideoMAE），CLIP 端侧单帧仅 **~35–55 ms**、显存/内存占用 <500 MB，天然适配无卡端侧与多点位抽帧架构，且**不做人脸检测与身份比对**。
 3. **评测数据集与核心指标**：
-   - 常规 6 类对照集 + 16 张雨雪退化合成对照集（可运行 `.venv/bin/python scripts/weather_benchmark.py` 复现）：单张处理 **~34–55 ms（≤1s 达标）**，雨雪自适应融合后冲突召回由 1/8 提升至 **8/8**，8/8 非冲突对照组保持 **0 误报**；
+   - 常规 6 类对照集 + 16 张雨雪退化合成对照集（可运行 `.venv/bin/python evaluation/weather_benchmark.py` 复现）：单张处理 **~34–55 ms（≤1s 达标）**，雨雪自适应融合后冲突召回由 1/8 提升至 **8/8**，8/8 非冲突对照组保持 **0 误报**；
    - 接入统一工作台「📹 监控视频墙」后，可直接从 12 路全天候监控视频（含雨雪天气）连续抽帧回看冲突前后动作并一键送交 `#10` 统一复核台。
 
 
-### 4. 工程目录结构与自动化验证
-- **声明式配置**：[`configs/edge_config.yaml`](configs/edge_config.yaml)（集中管理模型、阈值与合规红线）
-- **架构与选型文档**：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)（含 Mermaid 架构图、ADR 选型记录与端侧实测指标）
-- **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
-- **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
-```text
-conflict-guard/
-├── .github/workflows/ci.yml   # GitHub Actions 语法与合规红线 CI
-├── app/                       # FastAPI 端侧服务（main.py）与多帧冲突引擎（engine.py）
-├── configs/edge_config.yaml   # 冲突阈值、连续帧门控与合规配置
-├── docs/ARCHITECTURE.md       # 端侧架构图、多帧抗误报 ADR 与实测指标
-├── models/
-│   ├── clip/                  # 本地离线 CLIP ViT-B/16 推理骨干源码
-│   └── README.md              # 离线模型权重清单与许可说明
-├── sample_data/               # 合规冲突序列、表演对照与雨雪演练样本
-├── scripts/                   # benchmark.py / weather_benchmark.py / install-offline.sh
-├── static/                    # 零外部 CDN 值班界面
-├── tests/                     # 像素合规、冲突识别与 CI 配置测试
-├── Dockerfile                 # 端侧容器镜像定义
-├── Makefile                   # make run / lint / test / check
-└── pyproject.toml             # 项目元数据与 pytest 配置
-```
-
----
 
 本地研究演示。提供六类动作对照、提示前后图片、人工复核和本机导出。
 
@@ -70,7 +84,7 @@ bash start.sh
 - 全部模式共用本地 CLIP 特征，雨雪模式融合天气动作描述与线性分类器。分类器以 16 张原有 plaza 合成图作参考，在启动时拟合。原始图片和抓拍内容不变。请保留 sample_data/plaza 目录。
 - 16 张新合成调试图中，天气识别雨天 6/8、雪天 8/8，另外两张雨图未确定天气。8 张冲突图片提示从原图 1/8 变为自动 8/8，8 张非冲突均未提示。这些图用于调试，不能作为独立准确率证明。
 - 另外使用前两题已有的 4 张 AI 合成雨雪街景检查，天气 4/4 正确且均未提示冲突。这组没有冲突正例，尚未验证真实雨雪条件下的冲突召回。原 44 张常规图中 36 张标记常规、8 张天气不确定，全部沿用原图。
-- 运行 `.venv/bin/python scripts/weather_benchmark.py` 可复测。[逐图数据](deliverables/weather.json) · [雨雪演示截图](deliverables/weather/)
+- 运行 `.venv/bin/python evaluation/weather_benchmark.py` 可复测。[逐图数据](deliverables/weather.json) · [雨雪演示截图](deliverables/weather/)
 
 ## 导入和复核
 
@@ -97,4 +111,4 @@ bash start.sh
 - OpenAI [CLIP ViT-B/16](https://github.com/openai/CLIP) 官方权重及代码，仓库为 [MIT](models/clip/LICENSE)。[模型卡](models/clip/model-card.md)将实际部署列为范围外。本项目仅供离线竞赛研究，不能据此推断适合实际执法或监控。依赖包的许可证保留在对应 wheel 文件中。
 - sample_data 由本次 OpenAI 图像生成工具合成，按预设场景分格提取。weather 为 16 张雨雪调试图，weather_check 为 4 张前两题 AI 街景，plaza、street 各 16 张，sequence 为同一组 12 张连续画面。未使用外部图片数据集或真实监控。标签仅用于评测，不向模型传入标签和文件名。
 - 先看 plaza 和 sequence 选择 60 分阈值，之后测试 street。两组单图合计冲突召回 11/13，非冲突误报 0/19，六类首选命中 30/32。仅 street 组冲突召回 5/6、误报 0/10。失误包括两张冲突图低于阈值、两张拥抱分到嬉戏打闹。连续图单独计分，1 个事件检出，4 张冲突帧均提示，8 张非冲突帧中 1 张误报。样本太少，不能证明真实事件达标。
-- 复测前先启动服务并将阈值重置。执行 `.venv/bin/python scripts/benchmark.py` 以固定 60 分重测并刷新 selftest.json。耗时从发起本地 HTTP 请求计到取回 JSON，图片已经读入内存，不含启动或前端绘制。运行 `.venv/bin/python -m pytest -q` 检查同图不同名、非法输入及抓拍边界。
+- 复测前先启动服务并将阈值重置。执行 `.venv/bin/python evaluation/benchmark.py` 以固定 60 分重测并刷新 selftest.json。耗时从发起本地 HTTP 请求计到取回 JSON，图片已经读入内存，不含启动或前端绘制。运行 `.venv/bin/python -m pytest -q` 检查同图不同名、非法输入及抓拍边界。

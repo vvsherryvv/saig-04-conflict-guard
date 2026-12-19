@@ -1,14 +1,17 @@
-from contextlib import asynccontextmanager
-from io import BytesIO
 import json
 import time
+from contextlib import asynccontextmanager
+from io import BytesIO
 from zipfile import ZipFile
-from fastapi import FastAPI, UploadFile, Form, HTTPException
+
+from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from PIL import Image, ImageOps, UnidentifiedImageError
-from app.engine import Engine, ROOT, LABELS
+
+from backend.app.core.config import LABELS, ROOT
+from backend.app.infrastructure.images import decode
+from backend.app.services.conflict import Engine
 
 
 @asynccontextmanager
@@ -22,12 +25,15 @@ app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
 for folder in ["static", "sample_data"]:
-    app.mount("/" + folder, StaticFiles(directory=ROOT / folder))
+    app.mount(
+        "/" + folder,
+        StaticFiles(directory=ROOT / ("frontend" if folder == "static" else folder)),
+    )
 
 
 @app.get("/")
 def home():
-    return FileResponse(ROOT / "static/index.html")
+    return FileResponse(ROOT / "frontend/index.html")
 
 
 @app.get("/api/status")
@@ -38,19 +44,6 @@ def status():
         "offline": True,
         "review_required": True,
     }
-
-
-def decode(upload):
-    raw = upload.file.read(16 * 1024 * 1024 + 1)
-    if len(raw) > 16 * 1024 * 1024:
-        raise HTTPException(413, "单张图片限 16 MB")
-    try:
-        with Image.open(BytesIO(raw), formats=["PNG", "JPEG", "WEBP"]) as im:
-            if im.width * im.height > 24_000_000 or getattr(im, "is_animated", False):
-                raise HTTPException(422, "仅支持 2400 万像素以内的静态图片")
-            return ImageOps.exif_transpose(im).convert("RGB")
-    except (OSError, ValueError, UnidentifiedImageError, Image.DecompressionBombError):
-        raise HTTPException(422, "请提供有效的 JPG、PNG 或 WebP 静态图片")
 
 
 @app.post("/api/analyze")
@@ -79,7 +72,7 @@ def export(
             image = decode(file)
             buf = BytesIO()
             image.save(buf, "JPEG", quality=94, exif=b"")
-            z.writestr(f"{idx+1:02d}_T{idx-center:+d}.jpg", buf.getvalue())
+            z.writestr(f"{idx + 1:02d}_T{idx - center:+d}.jpg", buf.getvalue())
         z.writestr(
             "review.json",
             json.dumps(

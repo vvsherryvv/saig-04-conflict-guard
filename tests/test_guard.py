@@ -1,10 +1,12 @@
-from io import BytesIO
 import json
 import zipfile
+from io import BytesIO
 
 import pytest
 from fastapi.testclient import TestClient
-from app.main import app, ROOT
+
+from backend.app.core.config import ROOT
+from backend.app.main import app
 
 
 @pytest.fixture(scope="module")

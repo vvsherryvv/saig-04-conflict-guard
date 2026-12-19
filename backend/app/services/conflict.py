@@ -1,84 +1,14 @@
 """Only image content enters the classifier. No names, order, timestamps or labels."""
 
-from pathlib import Path
-from threading import Lock
 import time
+from threading import Lock
 
 import torch
 from PIL import Image
+
+from backend.app.algorithms.scoring import relative_scores
+from backend.app.core.config import LABELS, PROMPTS, ROOT, WEATHER
 from models import clip
-
-ROOT = Path(__file__).resolve().parents[1]
-LABELS = ["激烈肢体冲突", "嬉戏打闹", "拥抱", "跳舞", "舞台表演", "一般活动"]
-PROMPTS = [
-    [
-        "a violent street fight, people punching each other",
-        "a group of people brawling and wrestling violently",
-        "someone being attacked and beaten up",
-        "an angry person kicking or grabbing someone in a physical assault",
-        "two people having a fistfight",
-    ],
-    [
-        "happy friends laughing and playing around",
-        "friends playfully pushing each other and laughing",
-        "people having fun together, high fives and piggyback rides",
-        "friends play fighting as a joke",
-    ],
-    [
-        "people sharing a warm hug",
-        "friends embracing each other",
-        "a couple hugging each other",
-    ],
-    [
-        "people dancing together",
-        "a couple doing ballroom dancing",
-        "a street dance group performing hip hop",
-    ],
-    [
-        "actors on stage in a theatrical performance",
-        "a choreographed martial arts show for an audience",
-        "acrobats performing a stunt",
-        "performers in traditional costumes",
-    ],
-    [
-        "an ordinary street scene",
-        "people walking on a sidewalk",
-        "people talking or arguing without physical contact",
-        "a person standing alone",
-        "a sports game",
-        "an empty landscape",
-    ],
-]
-
-
-WEATHER = {
-    "normal": [
-        "a dry street in normal weather",
-        "people in ordinary clothes outdoors at dusk without rain",
-        "a group of people in a city park on a dry day",
-        "an indoor scene without precipitation",
-        "people outdoors on a clear day",
-    ],
-    "rain": [
-        "a downpour with visible streaks of rain",
-        "a rainy street with wet pavement and umbrellas",
-        "people getting soaked in heavy rainfall",
-    ],
-    "snow": [
-        "people outdoors during heavy snowfall",
-        "a street covered with fresh snow",
-        "a winter snowstorm with white snowflakes",
-    ],
-}
-
-
-def relative_scores(vec, text, groups, adjustment=0):
-    logits = (vec @ text.T) * 100
-    parts = logits.split([len(group) for group in groups])
-    sims = torch.stack(
-        [torch.logsumexp(g, 0) - torch.tensor(len(g)).log() for g in parts]
-    )
-    return [round(v, 2) for v in ((sims + adjustment).softmax(0) * 100).tolist()]
 
 
 class Engine:
@@ -86,7 +16,9 @@ class Engine:
         self.device = (
             "mps"
             if torch.backends.mps.is_available()
-            else "cuda" if torch.cuda.is_available() else "cpu"
+            else "cuda"
+            if torch.cuda.is_available()
+            else "cpu"
         )
         self.lock = Lock()
         self.model, self.transform = clip.load(
