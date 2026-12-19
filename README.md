@@ -1,6 +1,6 @@
 # #04 激烈肢体冲突识别与人工复核平台（端侧离线工程版）
 
-> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持 4 路公开监控视频实时抽帧送入分析与前后各 5 帧取证包导出。
+> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持 12 路全天候监控视频（含雨雪天气）实时抽帧送入分析与前后各 5 帧取证包导出。
 
 ## 工程研发路线：场景 → 选型 → 多视角/天气评测 → 实测指标
 
@@ -10,7 +10,14 @@
    - 相比 3D 视频动作模型（SlowFast/VideoMAE），CLIP 端侧单帧仅 **~35–55 ms**、显存/内存占用 <500 MB，天然适配无卡端侧与多点位抽帧架构，且**不做人脸检测与身份比对**。
 3. **评测数据集与核心指标**：
    - 常规 6 类对照集 + 16 张雨雪退化合成对照集（可运行 `.venv/bin/python scripts/weather_benchmark.py` 复现）：单张处理 **~34–55 ms（≤1s 达标）**，雨雪自适应融合后冲突召回由 1/8 提升至 **8/8**，8/8 非冲突对照组保持 **0 误报**；
-   - 接入统一工作台「📹 监控视频墙」后，可直接从 4 路公开监控视频连续抽帧回看冲突前后动作并一键送交 `#10` 统一复核台。
+   - 接入统一工作台「📹 监控视频墙」后，可直接从 12 路全天候监控视频（含雨雪天气）连续抽帧回看冲突前后动作并一键送交 `#10` 统一复核台。
+
+
+### 4. 工程目录结构与自动化验证
+- **声明式配置**：[`configs/edge_config.yaml`](configs/edge_config.yaml)（集中管理模型、阈值与合规红线）
+- **架构与选型文档**：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)（含 Mermaid 架构图、ADR 选型记录与端侧实测指标）
+- **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
+- **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
 ---
 

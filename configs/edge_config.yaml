@@ -1,0 +1,18 @@
+# #04 肢体冲突识别 · 端侧声明式配置
+module:
+  id: "04"
+  name: "conflict-guard"
+  port: 8040
+  default_camera: "C04"
+model:
+  backbone: "CLIP-ViT-B/16"
+  device: "auto"
+rules:
+  min_consecutive_frames: 2
+  weather_camera: "C12"
+compliance:
+  offline_only: true
+  face_recognition: false
+  plate_recognition: false
+  auto_enforcement: false
+  human_review_required: true
