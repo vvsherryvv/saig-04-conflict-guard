@@ -7,7 +7,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from engine import Engine
+from app.engine import Engine
 
 truth = {
     "weather": "02013040" * 2,

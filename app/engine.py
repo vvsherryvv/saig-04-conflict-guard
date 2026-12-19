@@ -6,9 +6,9 @@ import time
 
 import torch
 from PIL import Image
-import clip
+from models import clip
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LABELS = ["激烈肢体冲突", "嬉戏打闹", "拥抱", "跳舞", "舞台表演", "一般活动"]
 PROMPTS = [
     [

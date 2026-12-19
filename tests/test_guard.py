@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 from fastapi.testclient import TestClient
-from main import app, ROOT
+from app.main import app, ROOT
 
 
 @pytest.fixture(scope="module")

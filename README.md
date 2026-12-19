@@ -19,6 +19,24 @@
 - **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
 - **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
+```text
+conflict-guard/
+├── .github/workflows/ci.yml   # GitHub Actions 语法与合规红线 CI
+├── app/                       # FastAPI 端侧服务（main.py）与多帧冲突引擎（engine.py）
+├── configs/edge_config.yaml   # 冲突阈值、连续帧门控与合规配置
+├── docs/ARCHITECTURE.md       # 端侧架构图、多帧抗误报 ADR 与实测指标
+├── models/
+│   ├── clip/                  # 本地离线 CLIP ViT-B/16 推理骨干源码
+│   └── README.md              # 离线模型权重清单与许可说明
+├── sample_data/               # 合规冲突序列、表演对照与雨雪演练样本
+├── scripts/                   # benchmark.py / weather_benchmark.py / install-offline.sh
+├── static/                    # 零外部 CDN 值班界面
+├── tests/                     # 像素合规、冲突识别与 CI 配置测试
+├── Dockerfile                 # 端侧容器镜像定义
+├── Makefile                   # make run / lint / test / check
+└── pyproject.toml             # 项目元数据与 pytest 配置
+```
+
 ---
 
 本地研究演示。提供六类动作对照、提示前后图片、人工复核和本机导出。
@@ -38,7 +56,7 @@
 解压后进入 conflict-guard 文件夹，在终端执行
 
 ```sh
-bash install-offline.sh
+bash scripts/install-offline.sh
 bash start.sh
 ```
 
@@ -76,7 +94,7 @@ bash start.sh
 ## 自测、许可与交付
 
 - [一页说明](deliverables/一页说明.pdf) · [五张截图](deliverables/screenshots) · [抓拍包示例](deliverables/抓拍包示例.zip) · [逐图结果](deliverables/selftest.json)
-- OpenAI [CLIP ViT-B/16](https://github.com/openai/CLIP) 官方权重及代码，仓库为 [MIT](clip/LICENSE)。[模型卡](clip/model-card.md)将实际部署列为范围外。本项目仅供离线竞赛研究，不能据此推断适合实际执法或监控。依赖包的许可证保留在对应 wheel 文件中。
+- OpenAI [CLIP ViT-B/16](https://github.com/openai/CLIP) 官方权重及代码，仓库为 [MIT](models/clip/LICENSE)。[模型卡](models/clip/model-card.md)将实际部署列为范围外。本项目仅供离线竞赛研究，不能据此推断适合实际执法或监控。依赖包的许可证保留在对应 wheel 文件中。
 - sample_data 由本次 OpenAI 图像生成工具合成，按预设场景分格提取。weather 为 16 张雨雪调试图，weather_check 为 4 张前两题 AI 街景，plaza、street 各 16 张，sequence 为同一组 12 张连续画面。未使用外部图片数据集或真实监控。标签仅用于评测，不向模型传入标签和文件名。
 - 先看 plaza 和 sequence 选择 60 分阈值，之后测试 street。两组单图合计冲突召回 11/13，非冲突误报 0/19，六类首选命中 30/32。仅 street 组冲突召回 5/6、误报 0/10。失误包括两张冲突图低于阈值、两张拥抱分到嬉戏打闹。连续图单独计分，1 个事件检出，4 张冲突帧均提示，8 张非冲突帧中 1 张误报。样本太少，不能证明真实事件达标。
 - 复测前先启动服务并将阈值重置。执行 `.venv/bin/python scripts/benchmark.py` 以固定 60 分重测并刷新 selftest.json。耗时从发起本地 HTTP 请求计到取回 JSON，图片已经读入内存，不含启动或前端绘制。运行 `.venv/bin/python -m pytest -q` 检查同图不同名、非法输入及抓拍边界。
